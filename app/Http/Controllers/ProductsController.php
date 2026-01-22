@@ -18,27 +18,29 @@ class ProductsController extends Controller
         // 'with' method can only send 1 parameter
 //        return view('products.index')->with('name', $name);
 
-        $myphone = [
-            'name' => 'iPhone 13 Pro Max',
-            'year' => 2022,
-            'color' => 'black',
-            'isfavorited' => true
+//        $myphone = [
+//            'name' => 'iPhone 13 Pro Max',
+//            'year' => 2022,
+//            'color' => 'black',
+//            'isfavorited' => true
+//
+//        ];
 
-        ];
-
-        return view('products.index', compact('myphone'));
-
+//        return view('products.index', compact('myphone'));
+        print_r(route('products'));
+        return view('products.index');
     }
 
-    public function detail($productName)
+    public function detail($productName, $id)
     {
-        // return "product's id =" .$id;
-        $phone = [
-          'iphone' => 'iphone X',
-          'samsung' => 'samsung S22Ultra',
-        ];
-        return view('products.index', [
-            'product' => $phone[@$productName] ?? 'Unknow product'
-        ]);
+        return "product's id =" .$productName.
+            " ,product's id = " .$id;
+//        $phone = [
+//          'iphone' => 'iphone X',
+//          'samsung' => 'samsung S22Ultra',
+//        ];
+//        return view('products.index', [
+//            'product' => $phone[@$productName] ?? 'Unknow product'
+//        ]);
     }
 }
